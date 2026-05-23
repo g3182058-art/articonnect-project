@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ArtiConnect - Lagos Artisan Marketplace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* BASE */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#f6f7fb;
+    color:#111;
+    overflow-x:hidden;
+}
+
+/* ANIMATION */
+body{
+    animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* CONTAINER */
+.container{
+    max-width:1440px;
+    margin:auto;
+}
+
+/* NAV */
+nav{
+    background:#fff;
+    padding:18px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #eee;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo h1{
+    font-size:30px;
+    color:#0c2d83;
+}
+.logo span{color:#10a6b5;}
+
+.nav-links{
+    display:flex;
+    gap:18px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#222;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#10a6b5;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    gap:40px;
+    padding:80px 60px;
+    background:#fff;
+    flex-wrap:wrap;
+}
+
+.hero-left{
+    flex:1;
+    min-width:320px;
+}
+
+.hero-left h2{
+    font-size:58px;
+    line-height:1.1;
+}
+
+.hero-left span{color:#10a6b5;}
+
+.hero-right{
+    flex:1;
+    min-width:320px;
+}
+
+.hero-right img{
+    width:100%;
+    border-radius:25px;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+/* BUTTONS */
+.primary-btn,.secondary-btn{
+    padding:14px 22px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    display:inline-block;
+    transition:0.3s;
+}
+
+.primary-btn{background:#0c2d83;color:#fff;}
+.secondary-btn{border:2px solid #10a6b5;color:#10a6b5;}
+
+.primary-btn:hover,.secondary-btn:hover{
+    transform:translateY(-5px);
+}
+
+/* STATS */
+.stats{
+    display:flex;
+    gap:20px;
+    margin-top:20px;
+}
+
+/* ABOUT */
+.about{
+    display:flex;
+    gap:40px;
+    padding:80px 60px;
+    background:#fafafa;
+    flex-wrap:wrap;
+}
+
+.about img{
+    width:450px;
+    border-radius:20px;
+}
+
+.about-text{
+    flex:1;
+    min-width:320px;
+}
+
+.about-text h2{
+    font-size:42px;
+}
+
+/* CATEGORIES */
+.categories{
+    padding:80px 60px;
+    background:#fff;
+}
+
+.section-title{
+    font-size:40px;
+    margin-bottom:25px;
+}
+
+.cards{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:220px;
+    border-radius:18px;
+    overflow:hidden;
+    background:#f5f5f5;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+/* ===== EXPANDED LOCAL CATEGORIES ===== */
+.extra{
+    padding:80px 60px;
+    background:#f7f7fb;
+}
+
+.extra-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.extra-card{
+    background:#fff;
+    padding:18px;
+    border-radius:18px;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+.extra-card:hover{
+    transform:translateY(-8px);
+    background:#10a6b5;
+    color:#fff;
+}
+
+/* ARTISANS */
+.artisans{
+    padding:80px 60px;
+    background:#fff;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.profile{
+    background:#fafafa;
+    border-radius:18px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.profile:hover{
+    transform:translateY(-10px);
+}
+
+.profile img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.profile-content{
+    padding:15px;
+}
+
+.hire-btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 14px;
+    background:#0c2d83;
+    color:#fff;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* CTA */
+.cta{
+    margin:80px 60px;
+    padding:60px;
+    background:linear-gradient(to right,#0c2d83,#10a6b5);
+    color:#fff;
+    text-align:center;
+    border-radius:25px;
+}
+
+/* FOOTER (IMPROVED) */
+footer{
+    background:#0b1f3a;
+    color:#fff;
+    padding:60px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:30px;
+    margin-bottom:20px;
+}
+
+.footer-box h3{
+    margin-bottom:10px;
+    color:#10a6b5;
+}
+
+.footer-box p, .footer-box li{
+    font-size:14px;
+    color:#ccc;
+    list-style:none;
+    margin-bottom:8px;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:20px;
+    color:#aaa;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:#fff;
+    padding:20px;
+    border-radius:18px;
+    width:320px;
+    text-align:center;
+}
+
+.modal-content img{
+    width:100%;
+    border-radius:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- NAV -->
+<nav>
+<h1>Arti<span>Connect</span></h1>
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#categories">Categories</a>
+<a href="#extra">Trades</a>
+<a href="#artisans">Hire</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+<div class="hero-left">
+<h2>Connecting <span>Lagos Artisans</span> to Real Customers</h2>
+
+<p>
+Oshodi-Isolo marketplace for tailors, barbers, welders, shoemakers, carpenters, painters & more.
+</p>
+
+<div class="stats">
+<div><h3>500+</h3><p>Artisans</p></div>
+<div><h3>3000+</h3><p>Works</p></div>
+<div><h3>20+</h3><p>Trades</p></div>
+</div>
+
+<a class="primary-btn" href="#artisans">Hire Artisans</a>
+<a class="secondary-btn" href="#extra">Explore Trades</a>
+</div>
+
+<div class="hero-right">
+<img src="https://images.pexels.com/photos/4614226/pexels-photo-4614226.jpeg">
+</div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+<img src="https://images.pexels.com/photos/5699865/pexels-photo-5699865.jpeg">
+
+<div class="about-text">
+<h2>About ArtiConnect</h2>
+<p>
+A Lagos-based platform helping real artisans in Oshodi-Isolo showcase their skills and connect directly with customers without middlemen.
+</p>
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories">
+
+<h2 class="section-title">Local Categories</h2>
+
+<div class="cards">
+
+<div class="card"><img src="https://images.pexels.com/photos/4614305/pexels-photo-4614305.jpeg"></div>
+<div class="card"><img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg"></div>
+<div class="card"><img src="https://images.pexels.com/photos/8961068/pexels-photo-8961068.jpeg"></div>
+<div class="card"><img src="https://images.pexels.com/photos/5698856/pexels-photo-5698856.jpeg"></div>
+
+</div>
+
+</section>
+
+<!-- EXTRA TRADES -->
+<section class="extra" id="extra">
+
+<h2 class="section-title">More Lagos Trades</h2>
+
+<div class="extra-grid">
+
+<div class="extra-card">🔧 Mechanics</div>
+<div class="extra-card">⚡ Electricians</div>
+<div class="extra-card">🪑 Carpentry</div>
+<div class="extra-card">📱 Phone Repair</div>
+<div class="extra-card">🎨 Painting</div>
+<div class="extra-card">💈 Barbing</div>
+<div class="extra-card">🧵 Fashion Design</div>
+<div class="extra-card">🍲 Catering</div>
+
+</div>
+
+</section>
+
+<!-- ARTISANS -->
+<section class="artisans" id="artisans">
+
+<h2 class="section-title">Hire Local Artisans</h2>
+
+<div class="grid">
+
+<div class="profile">
+<img src="https://images.pexels.com/photos/4614305/pexels-photo-4614305.jpeg">
+<div class="profile-content">
+<h3>Tailor Kunle</h3>
+<p>Expert in Ankara fashion</p>
+<span class="hire-btn" onclick="openModal('Tailor Kunle','Tailoring Expert','https://images.pexels.com/photos/4614305/pexels-photo-4614305.jpeg')">Hire Me</span>
+</div>
+</div>
+
+<div class="profile">
+<img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg">
+<div class="profile-content">
+<h3>Barber Tunde</h3>
+<p>Professional barber</p>
+<span class="hire-btn" onclick="openModal('Barber Tunde','Hair Stylist','https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg')">Hire Me</span>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<h2>Support Lagos Artisans</h2>
+<p>Buy Local. Build Local. Grow Local.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<div class="footer-grid">
+
+<div class="footer-box">
+<h3>ArtiConnect</h3>
+<p>Lagos artisan marketplace built for real workers in Oshodi-Isolo.</p>
+</div>
+
+<div class="footer-box">
+<h3>Quick Links</h3>
+<li>Home</li>
+<li>About</li>
+<li>Hire</li>
+</div>
+
+<div class="footer-box">
+<h3>Support</h3>
+<li>Help Center</li>
+<li>Contact</li>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 ArtiConnect Lagos Artisan Marketplace
+</div>
+
+</footer>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<img id="mimg">
+<h3 id="mname"></h3>
+<p id="mbio"></p>
+<br>
+<button onclick="document.getElementById('modal').style.display='none'">Close</button>
+</div>
+</div>
+
+<script>
+function openModal(name,bio,img){
+document.getElementById('modal').style.display='flex';
+document.getElementById('mname').innerText=name;
+document.getElementById('mbio').innerText=bio;
+document.getElementById('mimg').src=img;
+}
+</script>
+
+</body>
+</html>
